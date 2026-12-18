@@ -82,6 +82,7 @@ pnpm-debug.log*
 # Testing
 coverage/
 playwright-report/
+.playwright-mcp/
 test-results/
 
 # =========================
