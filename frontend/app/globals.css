@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  color: #18181b;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Typography for the rendered NDA (preview and print). */
+.nda-document {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #18181b;
+}
+
+.nda-document h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 1rem;
+}
+
+.nda-document h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.nda-document h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 1.25rem 0 0.25rem;
+}
+
+.nda-document p,
+.nda-document ol,
+.nda-document ul {
+  margin: 0 0 0.75rem;
+}
+
+.nda-document ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+
+.nda-document li {
+  margin-bottom: 0.75rem;
+  text-align: justify;
+}
+
+.nda-document a {
+  color: #4338ca;
+  text-decoration: underline;
+}
+
+.nda-document hr {
+  margin: 2rem 0;
+  border-color: #d4d4d8;
+}
+
+.nda-document table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.875rem;
+}
+
+.nda-document th,
+.nda-document td {
+  border: 1px solid #a1a1aa;
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+/* Signature and date rows need room to sign by hand. */
+.nda-document tbody tr:first-child td,
+.nda-document tbody tr:last-child td {
+  height: 3rem;
+}
+
+@media print {
+  .nda-document hr {
+    break-after: page;
+    border: 0;
+    margin: 0;
+  }
+}
