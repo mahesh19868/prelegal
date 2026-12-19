@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { prepareStandardTerms } from "@/lib/nda";
+import { AppShell } from "./components/AppShell";
 import { NdaCreator } from "./components/NdaCreator";
 
 // The Standard Terms come straight from the repo's templates/ directory so it stays
@@ -11,16 +12,18 @@ const standardTerms = prepareStandardTerms(
 
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-10 print:p-0">
-      <header className="mb-8 print:hidden">
-        <p className="text-sm font-semibold uppercase tracking-wide text-indigo-600">Prelegal</p>
-        <h1 className="mt-1 text-3xl font-bold tracking-tight text-zinc-900">Mutual NDA Creator</h1>
-        <p className="mt-2 max-w-2xl text-zinc-600">
-          Fill in the key details and your Common Paper Mutual Non-Disclosure Agreement updates as you type. Download it
-          when you&apos;re done.
-        </p>
-      </header>
-      <NdaCreator standardTerms={standardTerms} />
-    </main>
+    <AppShell>
+      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-10 print:p-0">
+        <header className="mb-8 print:hidden">
+          <p className="text-sm font-semibold uppercase tracking-wide text-primary">Prelegal</p>
+          <h1 className="mt-1 text-3xl font-bold tracking-tight text-navy">Mutual NDA Creator</h1>
+          <p className="mt-2 max-w-2xl text-zinc-600">
+            Fill in the key details and your Common Paper Mutual Non-Disclosure Agreement updates as you type. Download it
+            when you&apos;re done.
+          </p>
+        </header>
+        <NdaCreator standardTerms={standardTerms} />
+      </main>
+    </AppShell>
   );
 }
