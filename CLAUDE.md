@@ -58,7 +58,7 @@ Backend available at http://localhost:8000
 
 ### Completed (PL-4)
 - Docker multi-stage build (Node frontend + Python backend)
-- FastAPI backend with SQLite (fresh DB each container start)
+- FastAPI backend with Supabase (users table, see backend/schema.sql)
 - Next.js static export served by FastAPI at localhost:8000
 - Auth routes: POST /api/auth/signup, POST /api/auth/signin, POST /api/auth/signout, GET /api/auth/me
 - Start/stop scripts for Mac, Linux, Windows
