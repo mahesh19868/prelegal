@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { buildNdaMarkdown, defaultNdaData, ndaFilename, type NdaData } from "@/lib/nda";
-import { NdaForm } from "./NdaForm";
+import { NdaChat } from "./NdaChat";
 
 const noopSubscribe = () => () => {};
 
@@ -37,7 +37,7 @@ export function NdaCreator({ standardTerms }: { standardTerms: string }) {
   const [data, setData] = useState<NdaData>(defaultNdaData);
   const today = useToday();
 
-  // The document uses today's date until the user picks one; the form shows what they entered.
+  // The document uses today's date until the AI records a specific one.
   const effectiveData = { ...data, effectiveDate: data.effectiveDate || today };
   const markdown = buildNdaMarkdown(effectiveData, standardTerms);
 
@@ -46,8 +46,8 @@ export function NdaCreator({ standardTerms }: { standardTerms: string }) {
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] print:block">
       <section className="space-y-4 print:hidden">
-        <h2 className="text-lg font-semibold text-zinc-900">Enter the key details</h2>
-        <NdaForm data={data} onChange={setData} />
+        <h2 className="text-lg font-semibold text-zinc-900">Chat with the assistant</h2>
+        <NdaChat data={data} onChange={setData} />
       </section>
 
       <section className="space-y-4">

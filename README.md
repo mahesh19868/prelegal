@@ -7,6 +7,7 @@ A platform for drafting common legal agreements
 
 - `frontend/` - Next.js app, statically exported to `frontend/out`
 - `backend/` - FastAPI (uv project) serving `/api/*` and the static frontend
+- AI chat - OpenAI `gpt-5.4-mini` with Structured Outputs drafts the Mutual NDA from a conversation
 - Database - Supabase (`users` table, see `backend/schema.sql`)
 - One Docker image runs everything at http://localhost:8000
 
@@ -14,7 +15,7 @@ Sign-in is a placeholder for now: any email and password brings you into the pla
 
 ## Setup
 
-1. Create `.env` in the project root with `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (the Supabase secret key, `sb_secret_...`). Do not quote values; `docker run --env-file` keeps quotes literally.
+1. Create `.env` in the project root with `OPENAI_API_KEY`, `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (the Supabase secret key, `sb_secret_...`). Do not quote values; `docker run --env-file` keeps quotes literally.
 2. Run `backend/schema.sql` once in the Supabase SQL Editor.
 
 ## Run

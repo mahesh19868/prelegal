@@ -18,7 +18,7 @@ export default function Home() {
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">Prelegal</p>
           <h1 className="mt-1 text-3xl font-bold tracking-tight text-navy">Mutual NDA Creator</h1>
           <p className="mt-2 max-w-2xl text-zinc-600">
-            Fill in the key details and your Common Paper Mutual Non-Disclosure Agreement updates as you type. Download it
+            Chat with the AI assistant and your Common Paper Mutual Non-Disclosure Agreement fills in as you go. Download it
             when you&apos;re done.
           </p>
         </header>
