@@ -8,7 +8,7 @@ The available documents are covered in the catalog.json file in the project root
 
 @catalog.json
 
-The current implementation supports all 11 document types via AI chat with full user authentication and document persistence.
+The current implementation (PL-5) drafts the Mutual NDA through AI chat, with fake login. The other document types, real authentication and document persistence are not built yet.
 
 ## Development process
 
@@ -56,50 +56,30 @@ Backend available at http://localhost:8000
 
 ## Implementation Status
 
+### Completed (PL-3)
+- Next.js Mutual NDA creator: manual form with live preview, rendered from templates/Mutual-NDA.md
+- "Print / Save as PDF" via the browser print dialog
+
 ### Completed (PL-4)
 - Docker multi-stage build (Node frontend + Python backend)
-- FastAPI backend with Supabase (users table, see backend/schema.sql)
+- FastAPI backend with Supabase (`users` table, see backend/schema.sql)
 - Next.js static export served by FastAPI at localhost:8000
-- Auth routes: POST /api/auth/signup, POST /api/auth/signin, POST /api/auth/signout, GET /api/auth/me
+- Fake login: `/login` page; any email is upserted into Supabase, the password is ignored, the session lives in localStorage
+- App shell with the signed-in user and sign out (client-side only)
 - Start/stop scripts for Mac, Linux, Windows
-- Mutual NDA form with live preview and PDF download
+- Tests: backend pytest (health, auth, static), frontend tests for session and NDA logic
 
 ### Completed (PL-5)
-- AI chat interface replaces manual form for NDA creation
-- Uses LiteLLM via OpenRouter with Cerebras inference (gpt-oss-120b model)
-- Structured outputs for reliable field extraction from conversation
-- Live preview updates as AI extracts fields from chat
-- AI greets user, asks questions conversationally, and confirms when complete
-- Download button appears when all required fields are gathered
+- AI chat replaces the manual NDA form: the AI greets the user, asks about the fields and fills in the live preview
+- OpenAI `gpt-5.4-mini` via the Responses API with Structured Outputs (backend/app/ai.py); each turn returns the reply and the complete updated NDA data
+- Stateless: the frontend holds the chat history and sends it with the current data every turn
+- Tests: mocked chat endpoint tests, a live OpenAI test (skipped without OPENAI_API_KEY), frontend chat helper tests
 
-### Completed (PL-6)
-- Support for all 11 document types from catalog.json
-- AI detects document type from user requests and routes accordingly
-- Dedicated preview/PDF components for Mutual NDA, Cloud Service Agreement, Pilot Agreement
-- Generic preview/PDF components for remaining document types (Design Partner, SLA, Professional Services, Partnership, Software License, DPA, BAA, AI Addendum)
-- Auto-focus chat input after sending messages
-- AI always asks follow-on questions when more information is needed
-
-### Completed (PL-7)
-- Functional user authentication with JWT tokens in HttpOnly cookies
-- User signup and signin with email/password (bcrypt password hashing)
-- Document persistence - users can save documents to their account
-- My Documents modal to view, load, and delete saved documents
-- User menu with sign out functionality
-- New Document button to start fresh
-- Auth context for managing user state across the app
-- Protected document save/load endpoints
+### Not yet implemented
+- Document types other than the Mutual NDA
+- Real authentication (password hashing, tokens) and document persistence
 
 ### Current API Endpoints
-- `POST /api/auth/signup` - Create new user account
-- `POST /api/auth/signin` - Sign in and receive JWT cookie
-- `POST /api/auth/signout` - Clear auth cookie
-- `GET /api/auth/me` - Get current user info
-- `GET /api/documents` - List user's saved documents (auth required)
-- `POST /api/documents` - Save new document (auth required)
-- `GET /api/documents/{id}` - Get specific document (auth required)
-- `PUT /api/documents/{id}` - Update document (auth required)
-- `DELETE /api/documents/{id}` - Delete document (auth required)
-- `GET /api/chat/greeting` - Get AI greeting
-- `POST /api/chat/message` - Send chat message and get AI response
+- `POST /api/auth/signin` - Fake sign-in: upserts the user by email and returns `{id, email}`
+- `POST /api/chat` - One AI chat turn: takes `{messages, data}`, returns `{reply, data}`; empty `messages` returns the greeting
 - `GET /api/health` - Health check

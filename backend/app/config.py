@@ -12,6 +12,7 @@ class Settings(BaseSettings):
 
     supabase_url: str = ""
     supabase_service_role_key: str = ""
+    openai_api_key: str = ""
     static_dir: str = "../frontend/out"
 
 
