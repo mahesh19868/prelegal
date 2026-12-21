@@ -2,15 +2,15 @@
 
 import { useEffect, useEffectEvent, useRef, useState, type FormEvent } from "react";
 import { sendChat, withUserMessage, type ChatMessage } from "@/lib/chat";
-import type { NdaData } from "@/lib/nda";
+import type { DocState } from "@/lib/documents";
 
 type Props = {
-  data: NdaData;
-  onChange: (data: NdaData) => void;
+  doc: DocState;
+  onChange: (doc: DocState) => void;
 };
 
-/** Freeform chat with the AI, which asks about the NDA and fills in its fields. */
-export function NdaChat({ data, onChange }: Props) {
+/** Freeform chat with the AI, which picks the document and fills in its fields. */
+export function DocumentChat({ doc, onChange }: Props) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [pending, setPending] = useState(true);
@@ -22,7 +22,7 @@ export function NdaChat({ data, onChange }: Props) {
     setPending(true);
     setError(false);
     try {
-      const { reply, data: updated } = await sendChat(history, data);
+      const { reply, doc: updated } = await sendChat(history, doc);
       setMessages([...history, { role: "assistant", content: reply }]);
       onChange(updated);
     } catch {

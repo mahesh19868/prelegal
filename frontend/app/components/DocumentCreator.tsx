@@ -3,8 +3,8 @@
 import { useState, useSyncExternalStore } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { buildNdaMarkdown, defaultNdaData, ndaFilename, type NdaData } from "@/lib/nda";
-import { NdaChat } from "./NdaChat";
+import { buildDocument, emptyDoc, type DocState, type LibraryEntry } from "@/lib/documents";
+import { DocumentChat } from "./DocumentChat";
 
 const noopSubscribe = () => () => {};
 
@@ -33,21 +33,19 @@ function downloadMarkdown(filename: string, markdown: string) {
   setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
-export function NdaCreator({ standardTerms }: { standardTerms: string }) {
-  const [data, setData] = useState<NdaData>(defaultNdaData);
+export function DocumentCreator({ library }: { library: Record<string, LibraryEntry> }) {
+  const [doc, setDoc] = useState<DocState>(emptyDoc);
   const today = useToday();
+  const built = buildDocument(doc, library, today);
 
-  // The document uses today's date until the AI records a specific one.
-  const effectiveData = { ...data, effectiveDate: data.effectiveDate || today };
-  const markdown = buildNdaMarkdown(effectiveData, standardTerms);
-
-  const buttonClass = "rounded-md px-4 py-2 text-sm font-semibold shadow-sm transition-colors";
+  const buttonClass =
+    "rounded-md px-4 py-2 text-sm font-semibold shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50";
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] print:block">
       <section className="space-y-4 print:hidden">
         <h2 className="text-lg font-semibold text-zinc-900">Chat with the assistant</h2>
-        <NdaChat data={data} onChange={setData} />
+        <DocumentChat doc={doc} onChange={setDoc} />
       </section>
 
       <section className="space-y-4">
@@ -56,6 +54,7 @@ export function NdaCreator({ standardTerms }: { standardTerms: string }) {
           <div className="flex gap-2">
             <button
               type="button"
+              disabled={!built}
               onClick={() => window.print()}
               className={`${buttonClass} border border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-100`}
             >
@@ -63,7 +62,8 @@ export function NdaCreator({ standardTerms }: { standardTerms: string }) {
             </button>
             <button
               type="button"
-              onClick={() => downloadMarkdown(ndaFilename(effectiveData), markdown)}
+              disabled={!built}
+              onClick={() => built && downloadMarkdown(built.filename, built.markdown)}
               className={`${buttonClass} bg-indigo-600 text-white hover:bg-indigo-500`}
             >
               Download (.md)
@@ -72,7 +72,11 @@ export function NdaCreator({ standardTerms }: { standardTerms: string }) {
         </div>
 
         <article className="nda-document rounded-lg border border-zinc-200 bg-white p-8 shadow-sm lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto print:static print:max-h-none print:overflow-visible print:border-0 print:p-0 print:shadow-none">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>{markdown}</ReactMarkdown>
+          {built ? (
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{built.markdown}</ReactMarkdown>
+          ) : (
+            <p className="text-center text-muted">Tell the assistant which document you need and it will appear here.</p>
+          )}
         </article>
       </section>
     </div>
