@@ -8,7 +8,7 @@ The available documents are covered in the catalog.json file in the project root
 
 @catalog.json
 
-The current implementation (PL-5) drafts the Mutual NDA through AI chat, with fake login. The other document types, real authentication and document persistence are not built yet.
+The current implementation (PL-6) drafts all 11 supported documents through AI chat, with fake login. Real authentication and document persistence are not built yet.
 
 ## Development process
 
@@ -75,11 +75,16 @@ Backend available at http://localhost:8000
 - Stateless: the frontend holds the chat history and sends it with the current data every turn
 - Tests: mocked chat endpoint tests, a live OpenAI test (skipped without OPENAI_API_KEY), frontend chat helper tests
 
+### Completed (PL-6)
+- All 11 documents (the Mutual NDA's two catalog entries are one document); registry in templates/documents.json (id, name, template, party roles, key terms), read by the backend at runtime and the frontend at build time
+- The AI asks which document the user needs, explains when a document is unsupported and offers the closest one, and can switch documents mid-chat
+- Chat state is `{documentId, nda, other}`: the Mutual NDA keeps its bespoke fields and cover page; other documents use two parties plus key terms and a generated cover page, followed by their Standard Terms
+- Tests: registry kept in sync with the templates and catalog, every document renders, live test covers choosing, filling and switching
+
 ### Not yet implemented
-- Document types other than the Mutual NDA
 - Real authentication (password hashing, tokens) and document persistence
 
 ### Current API Endpoints
 - `POST /api/auth/signin` - Fake sign-in: upserts the user by email and returns `{id, email}`
-- `POST /api/chat` - One AI chat turn: takes `{messages, data}`, returns `{reply, data}`; empty `messages` returns the greeting
+- `POST /api/chat` - One AI chat turn: takes `{messages, doc}`, returns `{reply, doc}`; empty `messages` returns the greeting
 - `GET /api/health` - Health check

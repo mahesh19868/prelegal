@@ -1,0 +1,206 @@
+[
+  {
+    "id": "mutual-nda",
+    "name": "Mutual Non-Disclosure Agreement",
+    "summary": "Both parties share and protect each other's confidential information.",
+    "template": "Mutual-NDA.md",
+    "roles": [],
+    "terms": []
+  },
+  {
+    "id": "csa",
+    "name": "Cloud Service Agreement",
+    "summary": "A SaaS provider gives a customer access to its cloud service.",
+    "template": "CSA.md",
+    "roles": ["Provider", "Customer"],
+    "terms": [
+      { "key": "Effective Date", "description": "Date the agreement starts" },
+      { "key": "Order Date", "description": "Date of the order form" },
+      { "key": "Subscription Period", "description": "Length of the subscription, e.g. 12 months" },
+      { "key": "Non-Renewal Notice Date", "description": "Notice needed to stop auto-renewal, e.g. 30 days before the end of the Subscription Period" },
+      { "key": "Technical Support", "description": "Support the provider offers" },
+      { "key": "General Cap Amount", "description": "Liability cap, e.g. fees paid in the prior 12 months" },
+      { "key": "Provider Covered Claim", "description": "Claims the provider defends the customer against" },
+      { "key": "Customer Covered Claim", "description": "Claims the customer defends the provider against" },
+      { "key": "DPA", "description": "Data Processing Agreement that applies, if any" },
+      { "key": "Governing Law", "description": "State whose law governs, e.g. Delaware" },
+      { "key": "Chosen Courts", "description": "Courts for disputes, e.g. courts located in New Castle, DE" }
+    ]
+  },
+  {
+    "id": "sla",
+    "name": "Service Level Agreement",
+    "summary": "Uptime target, support response times and service credits for a cloud service.",
+    "template": "sla.md",
+    "roles": ["Provider", "Customer"],
+    "terms": [
+      { "key": "Target Uptime", "description": "Monthly availability target, e.g. 99.9%" },
+      { "key": "Uptime Credit", "description": "Service credit when uptime is missed" },
+      { "key": "Scheduled Downtime", "description": "Planned maintenance windows excluded from uptime" },
+      { "key": "Target Response Time", "description": "Time to respond to support requests, e.g. 4 business hours" },
+      { "key": "Response Time Credit", "description": "Service credit when response time is missed" },
+      { "key": "Support Channel", "description": "Where support requests are sent, e.g. support@provider.com" },
+      { "key": "Subscription Period", "description": "Subscription period the SLA covers" }
+    ]
+  },
+  {
+    "id": "dpa",
+    "name": "Data Processing Agreement",
+    "summary": "Controller/processor obligations for personal data under GDPR-style rules.",
+    "template": "DPA.md",
+    "roles": ["Provider", "Customer"],
+    "terms": [
+      { "key": "Agreement", "description": "The underlying service agreement this DPA supplements" },
+      { "key": "Nature and Purpose of Processing", "description": "Why and how personal data is processed" },
+      { "key": "Duration of Processing", "description": "How long processing lasts" },
+      { "key": "Frequency of Transfer", "description": "How often data is transferred, e.g. continuous" },
+      { "key": "Categories of Personal Data", "description": "Types of personal data, e.g. names, emails" },
+      { "key": "Categories of Data Subjects", "description": "Whose data, e.g. customer's employees" },
+      { "key": "Special Category Data", "description": "Sensitive data processed, if any" },
+      { "key": "Special Category Data Restrictions or Safeguards", "description": "Extra safeguards for sensitive data" },
+      { "key": "Approved Subprocessors", "description": "Subprocessors the customer approves" },
+      { "key": "Provider Security Contact", "description": "Provider's security contact" },
+      { "key": "Security Policy", "description": "Provider's security policy" },
+      { "key": "Governing Member State", "description": "EU member state whose law governs, e.g. Ireland" }
+    ]
+  },
+  {
+    "id": "design-partner",
+    "name": "Design Partner Agreement",
+    "summary": "An early-access partner uses a product in exchange for feedback.",
+    "template": "design-partner-agreement.md",
+    "roles": ["Provider", "Partner"],
+    "terms": [
+      { "key": "Effective Date", "description": "Date the agreement starts" },
+      { "key": "Term", "description": "Length of the program, e.g. 6 months" },
+      { "key": "Program", "description": "What the design partner program involves" },
+      { "key": "Fees", "description": "Fees the partner pays, if any" },
+      { "key": "Governing Law", "description": "State whose law governs, e.g. Delaware" },
+      { "key": "Chosen Courts", "description": "Courts for disputes, e.g. courts located in New Castle, DE" }
+    ]
+  },
+  {
+    "id": "psa",
+    "name": "Professional Services Agreement",
+    "summary": "Services delivered under statements of work, with deliverables, fees and IP terms.",
+    "template": "psa.md",
+    "roles": ["Provider", "Customer"],
+    "terms": [
+      { "key": "Effective Date", "description": "Date the agreement starts" },
+      { "key": "Deliverables", "description": "What the provider delivers" },
+      { "key": "SOW Term", "description": "Length of the statement of work" },
+      { "key": "Fees", "description": "Fees for the services" },
+      { "key": "Payment Period", "description": "Time to pay invoices, e.g. 30 days" },
+      { "key": "Rejection Period", "description": "Time the customer has to reject a deliverable" },
+      { "key": "Resubmission Period", "description": "Time the provider has to fix a rejected deliverable" },
+      { "key": "Time of Assignment", "description": "When IP in deliverables transfers, e.g. on payment" },
+      { "key": "Customer Obligations", "description": "What the customer must provide" },
+      { "key": "Customer Policies", "description": "Customer policies the provider must follow" },
+      { "key": "Insurance Minimums", "description": "Insurance the provider must carry" },
+      { "key": "Security Policy", "description": "Security policy that applies" },
+      { "key": "Additional Warranties", "description": "Any extra warranties" },
+      { "key": "General Cap Amount", "description": "Liability cap, e.g. fees paid in the prior 12 months" },
+      { "key": "Increased Cap Amount", "description": "Higher cap for Increased Claims" },
+      { "key": "Increased Claims", "description": "Claims subject to the increased cap" },
+      { "key": "Unlimited Claims", "description": "Claims with no liability cap" },
+      { "key": "Provider Covered Claim", "description": "Claims the provider defends the customer against" },
+      { "key": "Customer Covered Claim", "description": "Claims the customer defends the provider against" },
+      { "key": "DPA", "description": "Data Processing Agreement that applies, if any" },
+      { "key": "Governing Law", "description": "State whose law governs, e.g. Delaware" },
+      { "key": "Chosen Courts", "description": "Courts for disputes, e.g. courts located in New Castle, DE" }
+    ]
+  },
+  {
+    "id": "partnership",
+    "name": "Partnership Agreement",
+    "summary": "A business partnership with mutual obligations, trademark use and fees.",
+    "template": "Partnership-Agreement.md",
+    "roles": ["Company", "Partner"],
+    "terms": [
+      { "key": "Effective Date", "description": "Date the agreement starts" },
+      { "key": "End Date", "description": "Date the partnership ends" },
+      { "key": "Obligations", "description": "What each party will do" },
+      { "key": "Territory", "description": "Where the partnership applies" },
+      { "key": "Brand Guidelines", "description": "Rules for using each other's trademarks" },
+      { "key": "Payment Schedule", "description": "When payments are made" },
+      { "key": "Payment Process", "description": "How payments are made" },
+      { "key": "Additional Warranties", "description": "Any extra warranties" },
+      { "key": "General Cap Amount", "description": "Liability cap" },
+      { "key": "Increased Cap Amount", "description": "Higher cap for Increased Claims" },
+      { "key": "Increased Claims", "description": "Claims subject to the increased cap" },
+      { "key": "Unlimited Claims", "description": "Claims with no liability cap" },
+      { "key": "Company Covered Claim", "description": "Claims the company defends the partner against" },
+      { "key": "Partner Covered Claim", "description": "Claims the partner defends the company against" },
+      { "key": "DPA", "description": "Data Processing Agreement that applies, if any" },
+      { "key": "Governing Law", "description": "State whose law governs, e.g. Delaware" },
+      { "key": "Chosen Courts", "description": "Courts for disputes, e.g. courts located in New Castle, DE" }
+    ]
+  },
+  {
+    "id": "baa",
+    "name": "Business Associate Agreement",
+    "summary": "HIPAA terms for using and safeguarding protected health information.",
+    "template": "BAA.md",
+    "roles": ["Provider", "Company"],
+    "terms": [
+      { "key": "BAA Effective Date", "description": "Date the BAA starts" },
+      { "key": "Agreement", "description": "The underlying service agreement this BAA supplements" },
+      { "key": "Breach Notification Period", "description": "Time to report a breach, e.g. 10 days" },
+      { "key": "Limitations", "description": "Limits on how PHI may be used or disclosed" }
+    ]
+  },
+  {
+    "id": "software-license",
+    "name": "Software License Agreement",
+    "summary": "License for on-premise or downloadable software.",
+    "template": "Software-License-Agreement.md",
+    "roles": ["Provider", "Customer"],
+    "terms": [
+      { "key": "Effective Date", "description": "Date the agreement starts" },
+      { "key": "Order Date", "description": "Date of the order form" },
+      { "key": "Subscription Period", "description": "Length of the license, e.g. 12 months" },
+      { "key": "Non-Renewal Notice Date", "description": "Notice needed to stop auto-renewal" },
+      { "key": "Permitted Uses", "description": "How the customer may use the software" },
+      { "key": "License Limits", "description": "Limits such as seats or installations" },
+      { "key": "Payment Process", "description": "How the customer pays" },
+      { "key": "Warranty Period", "description": "How long the software warranty lasts" },
+      { "key": "Deletion Procedure", "description": "How the software is removed when the license ends" },
+      { "key": "Additional Warranties", "description": "Any extra warranties" },
+      { "key": "General Cap Amount", "description": "Liability cap" },
+      { "key": "Increased Cap Amount", "description": "Higher cap for Increased Claims" },
+      { "key": "Increased Claims", "description": "Claims subject to the increased cap" },
+      { "key": "Unlimited Claims", "description": "Claims with no liability cap" },
+      { "key": "Provider Covered Claim", "description": "Claims the provider defends the customer against" },
+      { "key": "Customer Covered Claim", "description": "Claims the customer defends the provider against" },
+      { "key": "Governing Law", "description": "State whose law governs, e.g. Delaware" },
+      { "key": "Chosen Courts", "description": "Courts for disputes, e.g. courts located in New Castle, DE" }
+    ]
+  },
+  {
+    "id": "pilot",
+    "name": "Pilot Agreement",
+    "summary": "A time-limited trial of a product before a full commercial agreement.",
+    "template": "Pilot-Agreement.md",
+    "roles": ["Provider", "Customer"],
+    "terms": [
+      { "key": "Effective Date", "description": "Date the pilot agreement starts" },
+      { "key": "Pilot Period", "description": "Length of the pilot, e.g. 90 days" },
+      { "key": "General Cap Amount", "description": "Liability cap" },
+      { "key": "Governing Law", "description": "State whose law governs, e.g. Delaware" },
+      { "key": "Chosen Courts", "description": "Courts for disputes, e.g. courts located in New Castle, DE" }
+    ]
+  },
+  {
+    "id": "ai-addendum",
+    "name": "AI Addendum",
+    "summary": "Adds terms on AI services, inputs, outputs and model training to a service agreement.",
+    "template": "AI-Addendum.md",
+    "roles": ["Provider", "Customer"],
+    "terms": [
+      { "key": "Training Data", "description": "Customer data the provider may use for training, if any" },
+      { "key": "Training Purposes", "description": "What training is allowed for" },
+      { "key": "Training Restrictions", "description": "Limits on model training" },
+      { "key": "Improvement Restrictions", "description": "Limits on using data to improve the service" }
+    ]
+  }
+]

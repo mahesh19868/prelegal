@@ -7,7 +7,7 @@ A platform for drafting common legal agreements
 
 - `frontend/` - Next.js app, statically exported to `frontend/out`
 - `backend/` - FastAPI (uv project) serving `/api/*` and the static frontend
-- AI chat - OpenAI `gpt-5.4-mini` with Structured Outputs drafts the Mutual NDA from a conversation
+- AI chat - OpenAI `gpt-5.4-mini` with Structured Outputs drafts any of 11 Common Paper documents (`templates/documents.json`) from a conversation
 - Database - Supabase (`users` table, see `backend/schema.sql`)
 - One Docker image runs everything at http://localhost:8000
 

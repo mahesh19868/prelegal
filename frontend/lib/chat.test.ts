@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { sendChat, withUserMessage, type ChatMessage } from "./chat";
-import { defaultNdaData } from "./nda";
+import { emptyDoc } from "./documents";
 
 const history: ChatMessage[] = [{ role: "assistant", content: "Hi! Who are the parties?" }];
 
@@ -15,14 +15,14 @@ describe("withUserMessage", () => {
 describe("sendChat", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it("posts the history and current data to /api/chat", async () => {
-    const reply = { reply: "Thanks!", data: defaultNdaData };
+  it("posts the history and current document to /api/chat", async () => {
+    const reply = { reply: "Thanks!", doc: emptyDoc };
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify(reply)));
     vi.stubGlobal("fetch", fetchMock);
 
-    await expect(sendChat(history, defaultNdaData)).resolves.toEqual(reply);
+    await expect(sendChat(history, emptyDoc)).resolves.toEqual(reply);
     const [path, init] = fetchMock.mock.calls[0];
     expect(path).toBe("/api/chat");
-    expect(JSON.parse(init.body)).toEqual({ messages: history, data: defaultNdaData });
+    expect(JSON.parse(init.body)).toEqual({ messages: history, doc: emptyDoc });
   });
 });

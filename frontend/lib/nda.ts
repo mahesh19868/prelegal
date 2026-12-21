@@ -28,7 +28,7 @@ export type NdaData = {
   party2: Party;
 };
 
-const emptyParty: Party = { name: "", title: "", company: "", noticeAddress: "" };
+export const emptyParty: Party = { name: "", title: "", company: "", noticeAddress: "" };
 
 /** Defaults mirror the suggestions in templates/Mutual-NDA-coverpage.md. */
 export const defaultNdaData: NdaData = {
@@ -61,13 +61,13 @@ function escapeBlockLine(line: string): string {
 }
 
 /** Escaped user value, or a visible "[Placeholder]" when the field is blank. */
-function field(value: string, placeholder: string): string {
+export function field(value: string, placeholder: string): string {
   const trimmed = value.trim();
   return trimmed ? escapeMarkdown(trimmed) : `[${placeholder}]`;
 }
 
 /** Like `field`, but collapses line breaks so the value fits in a table cell. */
-function cell(value: string, placeholder: string): string {
+export function cell(value: string, placeholder: string): string {
   const singleLine = value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).join(", ");
   return field(singleLine, placeholder);
 }
@@ -165,11 +165,11 @@ Common Paper Mutual Non-Disclosure Agreement (Version 1.0) free to use under [CC
 }
 
 /**
- * Converts the raw Standard Terms template into plain Markdown by unwrapping the
- * `<span class="coverpage_link">…</span>` markers that reference Cover Page terms.
+ * Converts a raw Standard Terms template into plain Markdown by unwrapping its `<span …>…</span>`
+ * markers: variables that reference Cover Page terms, section headers and anchors.
  */
 export function prepareStandardTerms(rawTemplate: string): string {
-  return rawTemplate.replace(/<span class="coverpage_link">(.*?)<\/span>/g, "$1").trim();
+  return rawTemplate.replace(/<span[^>]*>(.*?)<\/span>/g, "$1").trim();
 }
 
 /** The complete MNDA: filled-in Cover Page followed by the Standard Terms. */
@@ -177,9 +177,13 @@ export function buildNdaMarkdown(data: NdaData, standardTerms: string): string {
   return `${buildCoverPage(data)}\n---\n\n${standardTerms}\n`;
 }
 
-/** A filesystem-friendly download name, e.g. "Mutual-NDA-Acme-Globex.md". */
-export function ndaFilename(data: NdaData): string {
+/** A filesystem-friendly download name from a title and the parties, e.g. "Mutual-NDA-Acme-Globex.md". */
+export function documentFilename(title: string, party1: Party, party2: Party): string {
   const slug = (s: string) => s.trim().replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const parts = ["Mutual-NDA", slug(data.party1.company), slug(data.party2.company)].filter(Boolean);
+  const parts = [slug(title), slug(party1.company), slug(party2.company)].filter(Boolean);
   return `${parts.join("-")}.md`;
+}
+
+export function ndaFilename(data: NdaData): string {
+  return documentFilename("Mutual NDA", data.party1, data.party2);
 }

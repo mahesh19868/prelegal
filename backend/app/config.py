@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     supabase_service_role_key: str = ""
     openai_api_key: str = ""
     static_dir: str = "../frontend/out"
+    documents_file: str = "../templates/documents.json"
 
 
 @lru_cache
